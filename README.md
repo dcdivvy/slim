@@ -14,7 +14,7 @@ and makes it easy to review an exact video range one frame at a time.
 
 ### Opening media
 
-- Opens local MP4, JPG, and PNG files with the Open button or
+- Opens local MP4, MOV, JPG, and PNG files with the Open button or
   **File > Open Media…** (`⌘O`).
 - Accepts media files dragged from Finder onto the app window.
 - Starts playback immediately after a video loads.
@@ -51,7 +51,7 @@ and makes it easy to review an exact video range one frame at a time.
   - **Bounce** uses an orange button. Forward playback switches to reverse at
     the range end, and reverse playback switches to forward at the range start.
     Reverse frames are decoded into short, prefetched windows for smooth
-    playback even when the MP4 uses inter-frame compression.
+    playback even when the video uses inter-frame compression.
 - Displays the selected range's exact start and end times below the timeline.
 
 The range selection is non-destructive. Slim Video Player never edits or

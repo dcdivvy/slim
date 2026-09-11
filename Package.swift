@@ -14,6 +14,11 @@ let package = Package(
         .executableTarget(
             name: "SlimVideoPlayer",
             path: "Sources/SlimVideoPlayer"
-        )
+        ),
+        .testTarget(
+            name: "SlimVideoPlayerTests",
+            dependencies: ["SlimVideoPlayer"],
+            path: "Tests/SlimVideoPlayerTests"
+        ),
     ]
 )

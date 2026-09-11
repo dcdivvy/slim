@@ -46,7 +46,7 @@ struct ContentView: View {
                 $0.isFileURL && MediaFileSupport.isSupported($0)
             }) else {
                 model.errorMessage =
-                    "Drop an MP4, JPG, or PNG media file to open it."
+                    "Drop an MP4, MOV, JPG, or PNG media file to open it."
                 return false
             }
             model.open(url: url)

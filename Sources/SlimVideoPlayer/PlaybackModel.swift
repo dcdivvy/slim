@@ -12,13 +12,14 @@ enum MediaKind {
 enum MediaFileSupport {
     static let allowedContentTypes: [UTType] = [
         .mpeg4Movie,
+        .quickTimeMovie,
         .jpeg,
         .png,
     ]
 
     static func kind(for url: URL) -> MediaKind? {
         switch url.pathExtension.lowercased() {
-        case "mp4":
+        case "mp4", "mov":
             .video
         case "jpg", "jpeg", "png":
             .image
@@ -137,7 +138,7 @@ final class PlaybackModel {
     func open(url: URL) {
         guard let kind = MediaFileSupport.kind(for: url) else {
             errorMessage =
-                "Slim supports MP4 videos and JPG or PNG images."
+                "Slim supports MP4 or MOV videos and JPG or PNG images."
             return
         }
 
