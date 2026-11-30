@@ -57,6 +57,7 @@ final class FullScreenController {
         targetWindow.styleMask = [.borderless]
         targetWindow.collectionBehavior.insert(.fullScreenPrimary)
         targetWindow.level = .normal
+        targetWindow.acceptsMouseMovedEvents = true
         targetWindow.setFrame(screen.frame, display: true, animate: true)
         targetWindow.makeKeyAndOrderFront(nil)
         installExitKeyMonitor()

@@ -28,8 +28,11 @@ and makes it easy to review an exact video range one frame at a time.
 - Rotates the displayed media 90 degrees counterclockwise with each press of the
   rotate button.
 - Enters a full-screen view with the full-screen button, `Control-Command-F`,
-  or by double-clicking the media. Full-screen mode hides the controls, menu
-  bar, and Dock; `Esc` restores the standard window.
+  or by double-clicking the media. Full-screen mode hides the window controls,
+  menu bar, and Dock; `Esc` restores the standard window.
+- While a video is full-screen, moving the mouse shows a playback position
+  slider with movable start and end markers. The overlay fades away after three
+  seconds without mouse movement.
 - Moves exactly one nominal video frame backward or forward while paused.
   The Left and Right arrow keys provide keyboard access to frame stepping.
 - Uses frame-accurate seeks for timeline movement and frame stepping.
@@ -41,7 +44,8 @@ and makes it easy to review an exact video range one frame at a time.
 - Shows the current playhead position across the full video.
 - Supports clicking or dragging anywhere on the timeline to seek while playing
   or paused.
-- Provides blue start and end handles for selecting a playback range.
+- Provides blue start and end handles for selecting a playback range, including
+  in the full-screen overlay.
 - Includes **Set Start** and **Set End** buttons that set the corresponding
   range boundary to the current playback position.
 - Clamps seeking and frame stepping to the selected range.

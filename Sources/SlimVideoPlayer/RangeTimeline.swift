@@ -3,6 +3,7 @@ import SwiftUI
 
 struct RangeTimeline: View {
     @Bindable var model: PlaybackModel
+    var onUserInteraction: (() -> Void)? = nil
 
     private let handleWidth = 12.0
     private let trackHeight = 8.0
@@ -71,6 +72,7 @@ struct RangeTimeline: View {
     private func playheadGesture(width: Double) -> some Gesture {
         DragGesture(minimumDistance: 0, coordinateSpace: .named("timeline"))
             .onChanged { value in
+                onUserInteraction?()
                 model.seek(to: time(for: value.location.x, width: width))
             }
     }
@@ -78,6 +80,7 @@ struct RangeTimeline: View {
     private func startGesture(width: Double) -> some Gesture {
         DragGesture(minimumDistance: 0, coordinateSpace: .named("timeline"))
             .onChanged { value in
+                onUserInteraction?()
                 model.updateRange(
                     start: time(for: value.location.x, width: width),
                     end: model.rangeEnd
@@ -88,6 +91,7 @@ struct RangeTimeline: View {
     private func endGesture(width: Double) -> some Gesture {
         DragGesture(minimumDistance: 0, coordinateSpace: .named("timeline"))
             .onChanged { value in
+                onUserInteraction?()
                 model.updateRange(
                     start: model.rangeStart,
                     end: time(for: value.location.x, width: width)

@@ -116,6 +116,11 @@ struct ContentView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .overlay(alignment: .bottom) {
+            if model.isFullScreen && model.isVideo {
+                FullScreenTimelineOverlay(model: model)
+            }
+        }
     }
 
     private var controls: some View {
