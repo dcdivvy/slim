@@ -34,23 +34,24 @@ struct SlimVideoPlayerApp: App {
                 .keyboardShortcut(.space, modifiers: [])
                 .disabled(!model.isVideo)
 
-                Button("Previous Frame") {
-                    model.stepFrame(direction: -1)
+                Button(model.isPlaying ? "Back 1 Second" : "Previous Frame") {
+                    model.stepOrJump(direction: -1)
                 }
                 .keyboardShortcut(.leftArrow, modifiers: [])
-                .disabled(!model.canStepFrames)
+                .disabled(!model.isVideo)
 
-                Button("Next Frame") {
-                    model.stepFrame(direction: 1)
+                Button(model.isPlaying ? "Forward 1 Second" : "Next Frame") {
+                    model.stepOrJump(direction: 1)
                 }
                 .keyboardShortcut(.rightArrow, modifiers: [])
-                .disabled(!model.canStepFrames)
+                .disabled(!model.isVideo)
 
                 Divider()
 
                 Button("Repeat Mode: \(model.repeatMode.title)") {
                     model.cycleRepeatMode()
                 }
+                .keyboardShortcut("p", modifiers: [])
                 .disabled(!model.isVideo)
             }
 

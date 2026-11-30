@@ -34,7 +34,8 @@ and makes it easy to review an exact video range one frame at a time.
   slider with movable start and end markers. The overlay fades away after three
   seconds without mouse movement.
 - Moves exactly one nominal video frame backward or forward while paused.
-  The Left and Right arrow keys provide keyboard access to frame stepping.
+  The Left and Right arrow keys step one frame while paused, and jump one
+  second backward or forward while the video is playing.
 - Uses frame-accurate seeks for timeline movement and frame stepping.
 - Displays the current elapsed time, calculated frame number, remaining time,
   and total duration. Times include millisecond precision.
@@ -49,7 +50,7 @@ and makes it easy to review an exact video range one frame at a time.
 - Includes **Set Start** and **Set End** buttons that set the corresponding
   range boundary to the current playback position.
 - Clamps seeking and frame stepping to the selected range.
-- Cycles the repeat button through three modes:
+- Cycles the repeat button, or the `P` key, through three modes:
   - **Off** stops at the selected range end and is selected for every new video.
   - **From Start** restarts playback at the selected range start.
   - **Bounce** uses an orange button. Forward playback switches to reverse at

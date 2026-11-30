@@ -194,6 +194,16 @@ final class PlaybackModel {
         seek(to: target)
     }
 
+    /// Steps one frame while paused, or jumps one second per step while playing.
+    func stepOrJump(direction: Int) {
+        guard isVideo else { return }
+        if isPlaying {
+            seek(to: currentTime + Double(direction))
+        } else {
+            stepFrame(direction: direction)
+        }
+    }
+
     func cycleRepeatMode() {
         guard isVideo else { return }
         let modes = RepeatMode.allCases

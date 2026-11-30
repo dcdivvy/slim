@@ -136,7 +136,7 @@ struct ContentView: View {
                     } label: {
                         Image(systemName: "backward.frame.fill")
                     }
-                    .help("Previous Frame (Left Arrow)")
+                    .help("Previous Frame (Left Arrow). Jumps back 1 second while playing.")
                     .disabled(!model.canStepFrames)
 
                     Button {
@@ -153,7 +153,7 @@ struct ContentView: View {
                     } label: {
                         Image(systemName: "forward.frame.fill")
                     }
-                    .help("Next Frame (Right Arrow)")
+                    .help("Next Frame (Right Arrow). Jumps forward 1 second while playing.")
                     .disabled(!model.canStepFrames)
 
                     Divider()
@@ -167,7 +167,7 @@ struct ContentView: View {
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(repeatButtonColor)
-                    .help("Repeat Mode: \(model.repeatMode.title)")
+                    .help("Repeat Mode: \(model.repeatMode.title) (P)")
                     .accessibilityLabel("Repeat Mode: \(model.repeatMode.title)")
 
                     Button("Set Start") {
