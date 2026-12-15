@@ -68,6 +68,7 @@ final class PlaybackModel {
     private(set) var isMediaReady = false
     private(set) var mediaKind: MediaKind?
     private(set) var displayedImage: NSImage?
+    private(set) var pixelSize: CGSize?
     private(set) var imageZoomScale: CGFloat = 1
     private(set) var imagePanOffset: CGPoint = .zero
     private(set) var reverseFrame: ReverseFrame?
@@ -347,6 +348,7 @@ final class PlaybackModel {
         isMediaReady = false
         mediaKind = nil
         displayedImage = nil
+        pixelSize = nil
         isPlaying = false
         errorMessage = nil
         repeatMode = .off
@@ -502,10 +504,22 @@ final class PlaybackModel {
                 }
 
                 var detectedFrameRate = 30.0
+                var detectedPixelSize: CGSize?
                 if let track = tracks.first {
                     let rate = try await track.load(.nominalFrameRate)
                     if rate > 0 {
                         detectedFrameRate = Double(rate)
+                    }
+                    let (naturalSize, transform) = try await track.load(
+                        .naturalSize,
+                        .preferredTransform
+                    )
+                    let oriented = naturalSize.applying(transform)
+                    if oriented.width != 0, oriented.height != 0 {
+                        detectedPixelSize = CGSize(
+                            width: abs(oriented.width),
+                            height: abs(oriented.height)
+                        )
                     }
                 }
 
@@ -515,6 +529,7 @@ final class PlaybackModel {
                 rangeStart = 0
                 rangeEnd = seconds
                 framesPerSecond = detectedFrameRate
+                pixelSize = detectedPixelSize
 
                 let item = AVPlayerItem(asset: asset)
                 player.replaceCurrentItem(with: item)
@@ -549,8 +564,19 @@ final class PlaybackModel {
         }
 
         displayedImage = image
+        pixelSize = Self.pixelSize(of: image)
         mediaKind = .image
         isMediaReady = true
+    }
+
+    private static func pixelSize(of image: NSImage) -> CGSize {
+        let largest = image.representations
+            .filter { $0.pixelsWide > 0 && $0.pixelsHigh > 0 }
+            .max { $0.pixelsWide * $0.pixelsHigh < $1.pixelsWide * $1.pixelsHigh }
+        if let largest {
+            return CGSize(width: largest.pixelsWide, height: largest.pixelsHigh)
+        }
+        return image.size
     }
 
     private var frameDuration: Double {

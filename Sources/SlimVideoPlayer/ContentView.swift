@@ -202,6 +202,17 @@ struct ContentView: View {
 
                 Spacer()
 
+                if let pixelSize = model.pixelSize {
+                    Text("\(Int(pixelSize.width)) × \(Int(pixelSize.height))")
+                        .font(.system(.caption, design: .monospaced))
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
+                        .help("Pixel Resolution")
+                        .accessibilityLabel(
+                            "Resolution \(Int(pixelSize.width)) by \(Int(pixelSize.height)) pixels"
+                        )
+                }
+
                 if let fileName = model.fileName {
                     Text(fileName)
                         .lineLimit(1)
